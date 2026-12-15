@@ -96,7 +96,7 @@ O modelo lógico apresenta a estrutura das tabelas, seus respectivos atributos, 
 
 **Diagrama lógico:**
 
-![Diagrama lógico do banco de dados](INSERIR_LINK_DA_IMAGEM)
+<img width="1093" height="734" alt="Captura de tela 2026-11-19 103453" src="https://github.com/user-attachments/assets/5883b964-9391-49eb-9ebf-5a38763ee93d" />
 
 ---
 
