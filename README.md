@@ -1,157 +1,233 @@
 # 🏥 Sistema de Gerenciamento Hospitalar
 
-**Projeto acadêmico de Banco de Dados Relacional desenvolvido com MySQL.**
+Projeto acadêmico de Banco de Dados Relacional desenvolvido utilizando **MySQL 8.0** e **MySQL Workbench**, com foco na organização, no armazenamento e no gerenciamento de informações hospitalares.
 
-O Sistema de Gerenciamento Hospitalar foi desenvolvido com o propósito de estruturar e centralizar informações essenciais para a administração de uma instituição de saúde.
+O sistema foi planejado para representar os principais processos de uma instituição de saúde, reunindo informações sobre pacientes, médicos, quartos, internações, consultas e prescrições médicas.
 
-A solução contempla o gerenciamento de pacientes, médicos, consultas, internações, quartos e prescrições médicas, utilizando uma estrutura relacional baseada em chaves primárias, chaves estrangeiras e restrições de integridade.
+Por meio de uma estrutura relacional, o projeto estabelece conexões entre as diferentes entidades, utilizando chaves primárias, chaves estrangeiras e restrições de integridade para garantir a consistência dos registros.
 
-O projeto também apresenta consultas SQL voltadas à extração de informações administrativas, clínicas e financeiras, demonstrando a aplicação prática dos conceitos de modelagem e manipulação de bancos de dados.
+Além da modelagem, foram elaboradas consultas SQL para demonstrar como os dados podem ser utilizados na geração de informações administrativas, clínicas e financeiras.
 
 ---
 
 ## 📌 Sumário
 
-- [Contextualização](#-contextualização)
-- [Proposta e objetivos](#-proposta-e-objetivos)
-- [Tecnologias utilizadas](#-tecnologias-utilizadas)
-- [Modelagem do banco de dados](#-modelagem-do-banco-de-dados)
-- [Estrutura das tabelas](#-estrutura-das-tabelas)
-- [Relacionamentos e cardinalidade](#-relacionamentos-e-cardinalidade)
-- [Criação e execução do banco](#-criação-e-execução-do-banco)
-- [Consultas SQL](#-consultas-sql)
-- [Conceitos e recursos aplicados](#-conceitos-e-recursos-aplicados)
-- [Autora](#-autora)
+- Contextualização
+- Proposta e objetivos
+- Tecnologias utilizadas
+- Modelagem do banco de dados
+- Estrutura das tabelas
+- Relacionamentos e cardinalidade
+- Configuração e execução
+- Consultas SQL
+- Recursos e conceitos aplicados
+- Autora
 
 ---
 
 ## 📖 Contextualização
 
-A administração hospitalar exige o gerenciamento contínuo de informações relacionadas aos pacientes, profissionais de saúde, atendimentos, internações e recursos disponíveis.
+O funcionamento de uma instituição hospitalar depende da organização de diferentes informações, desde o cadastro de pacientes até o acompanhamento de consultas, internações e tratamentos.
 
-A ausência de uma estrutura centralizada para armazenar esses dados pode ocasionar dificuldades na localização de registros, inconsistências cadastrais, duplicidade de informações e limitações na elaboração de relatórios administrativos.
+Esses processos envolvem diversos setores que precisam acessar informações relacionadas entre si. Quando os registros não possuem uma estrutura organizada e integrada, podem surgir dificuldades no controle das atividades e na recuperação dos dados.
 
-Nesse cenário, a utilização de um banco de dados relacional torna-se fundamental para organizar as informações e estabelecer conexões entre os diferentes setores da instituição.
+Entre os principais desafios identificados nesse cenário, destacam-se:
 
-O projeto surgiu da necessidade de representar esse cenário por meio de uma estrutura de dados organizada, capaz de facilitar o armazenamento, a consulta e o gerenciamento das informações hospitalares.
-
-### Principais problemas identificados
-
-- Dificuldade de acesso aos registros dos pacientes.
-- Falta de integração entre consultas e profissionais responsáveis.
-- Controle limitado das internações e ocupação dos quartos.
+- Dificuldade na localização e atualização dos dados dos pacientes.
+- Falta de integração entre os registros de consultas e médicos.
+- Controle inadequado das internações e dos quartos disponíveis.
 - Dificuldade no acompanhamento das prescrições médicas.
-- Inconsistência e duplicidade de informações.
-- Limitações na obtenção de indicadores financeiros e administrativos.
+- Ocorrência de informações duplicadas ou inconsistentes.
+- Limitações na elaboração de relatórios financeiros e administrativos.
 
----
+Diante dessas necessidades, o projeto propõe uma estrutura de banco de dados capaz de representar os processos hospitalares de maneira organizada, estabelecendo relações entre as informações e facilitando seu gerenciamento.
 
 ## 🎯 Proposta e objetivos
 
-Desenvolver um banco de dados relacional utilizando MySQL, com a finalidade de centralizar e organizar as informações de um ambiente hospitalar.
+A proposta consiste no desenvolvimento de um banco de dados relacional que centralize as principais informações de um ambiente hospitalar, permitindo o armazenamento estruturado e a consulta dos registros.
 
-A estrutura foi planejada para conectar diferentes entidades por meio de relacionamentos, permitindo registrar e consultar informações de maneira estruturada.
+A modelagem foi construída considerando a relação entre pacientes, profissionais, atendimentos, acomodações e prescrições.
 
 ### Objetivos específicos
 
-- Organizar os registros cadastrais de pacientes e médicos.
-- Registrar consultas e seus respectivos responsáveis.
-- Gerenciar informações sobre quartos e internações.
-- Armazenar prescrições vinculadas aos atendimentos.
-- Estabelecer relacionamentos entre as entidades.
-- Aplicar consultas SQL para análise de informações administrativas e financeiras.
+- Estruturar os dados cadastrais dos pacientes e médicos.
+- Registrar os atendimentos e identificar os profissionais responsáveis.
+- Organizar o controle de quartos e internações.
+- Vincular prescrições médicas aos respectivos atendimentos.
+- Estabelecer relacionamentos entre as tabelas.
+- Aplicar comandos SQL para consultar, filtrar e agrupar informações.
+- Desenvolver relatórios que auxiliem na análise de dados hospitalares.
 
-**Resultado esperado:** uma estrutura relacional capaz de representar os principais processos de gerenciamento hospitalar, facilitando a recuperação e a análise dos dados armazenados.
+**Resultado esperado:** desenvolver uma estrutura relacional funcional que represente os principais registros de uma instituição hospitalar e permita explorar informações por meio de consultas SQL.
 
 ---
 
 ## ⚙️ Tecnologias utilizadas
 
-| Tecnologia | Aplicação |
+| Tecnologia | Finalidade |
 |---|---|
-| MySQL 8.0 | Sistema de gerenciamento do banco de dados. |
-| MySQL Workbench | Criação, modelagem, administração e execução de scripts SQL. |
-| SQL | Linguagem utilizada para definição, manipulação e consulta dos dados. |
+| MySQL 8.0 | Gerenciamento e armazenamento dos dados. |
+| MySQL Workbench | Modelagem, administração e execução dos scripts SQL. |
+| SQL | Criação das estruturas, manipulação e consulta dos registros. |
 
 ---
 
 ## 🗄️ Modelagem do banco de dados
 
-O banco de dados possui o nome `hospital_db` e está estruturado em seis tabelas relacionadas entre si.
+O banco de dados foi denominado `hospital_db` e possui seis tabelas relacionadas, responsáveis por representar as principais áreas do sistema.
 
-### Entidades do sistema
+### Entidades e suas responsabilidades
 
-| Tabela | Responsabilidade |
+| Tabela | Descrição |
 |---|---|
-| `pacientes` | Armazenar os dados cadastrais dos pacientes. |
-| `medicos` | Registrar os profissionais e suas especialidades. |
-| `quartos` | Controlar as informações dos quartos hospitalares. |
-| `internacoes` | Registrar as internações e os valores das diárias. |
-| `consultas` | Armazenar os atendimentos realizados pelos médicos. |
-| `prescricoes` | Registrar os medicamentos e as orientações prescritas. |
+| pacientes | Armazena informações pessoais e dados dos convênios. |
+| medicos | Contém os dados dos profissionais e suas especialidades. |
+| quartos | Registra a identificação, localização, categoria e situação dos quartos. |
+| internacoes | Relaciona pacientes aos quartos utilizados durante as internações. |
+| consultas | Armazena os atendimentos, valores, datas e médicos responsáveis. |
+| prescricoes | Registra os medicamentos, as dosagens e as quantidades prescritas. |
 
-### Modelo lógico do banco de dados
+### Diagrama Entidade-Relacionamento (DER)
 
-O modelo lógico apresenta a estrutura das tabelas, seus respectivos atributos, tipos de dados, chaves primárias (PK) e chaves estrangeiras (FK).
+O Diagrama Entidade-Relacionamento representa visualmente as entidades do sistema e as conexões existentes entre elas.
 
-**Diagrama lógico:**
+**Modelo lógico do banco de dados:**
 
-<img width="1093" height="734" alt="Captura de tela 2026-11-19 103453" src="https://github.com/user-attachments/assets/5883b964-9391-49eb-9ebf-5a38763ee93d" />
+<img width="1093" height="734" alt="Captura de tela 2026-11-19 103453" src="https://github.com/user-attachments/assets/4045a8d5-55c2-41b2-9837-b584d1a7686a" />
+
+O modelo apresenta os atributos de cada tabela, seus tipos de dados e as respectivas chaves primárias (PK) e estrangeiras (FK).
 
 ---
 
 ## 📋 Estrutura das tabelas
 
-A organização do banco foi dividida em seis entidades principais:
+A organização do banco foi dividida em seis tabelas, cada uma responsável por armazenar um conjunto específico de informações.
 
-1. **Pacientes:** informações cadastrais e convênios médicos.
-2. **Médicos:** identificação dos profissionais e suas especialidades.
-3. **Quartos:** identificação, localização, categoria e situação dos quartos.
-4. **Internações:** vínculo entre pacientes e quartos, incluindo datas e valores das diárias.
-5. **Consultas:** registros dos atendimentos, datas, valores e profissionais responsáveis.
-6. **Prescrições:** medicamentos, dosagens e quantidades vinculadas às consultas.
+### 1. Pacientes
 
-A divisão das informações em tabelas permite reduzir a repetição de dados e estabelecer referências entre os registros.
+Responsável pelo armazenamento dos dados cadastrais dos pacientes.
+
+| Campo | Tipo | Descrição |
+|---|---|---|
+| id_paciente | INT | Chave primária. |
+| nome_paciente | VARCHAR(100) | Nome completo. |
+| cpf | CHAR(14) | Documento de identificação único. |
+| data_nascimento | DATE | Data de nascimento. |
+| telefone_paciente | CHAR(15) | Telefone para contato. |
+| convenio | CHAR(50) | Convênio médico. |
+
+*Insira aqui a captura da tabela pacientes.*
+
+### 2. Médicos
+
+Armazena as informações dos profissionais responsáveis pelos atendimentos hospitalares.
+
+| Campo | Tipo | Descrição |
+|---|---|---|
+| id_medico | INT | Chave primária. |
+| nome_medico | CHAR(100) | Nome do profissional. |
+| crm | CHAR(12) | Registro profissional único. |
+| especialidade | CHAR(50) | Área de atuação médica. |
+
+*Insira aqui a captura da tabela medicos.*
+
+### 3. Quartos
+
+Registra as informações referentes às acomodações hospitalares.
+
+| Campo | Tipo | Descrição |
+|---|---|---|
+| id_quarto | INT | Chave primária. |
+| numero_quarto | CHAR(3) | Identificação única do quarto. |
+| andar | CHAR(3) | Andar em que está localizado. |
+| tipo_quarto | CHAR(30) | Categoria da acomodação. |
+| status_quarto | CHAR(20) | Situação atual do quarto. |
+
+*Insira aqui a captura da tabela quartos.*
+
+### 4. Internações
+
+Responsável pelo registro das internações e pela associação entre pacientes e quartos.
+
+| Campo | Tipo | Descrição |
+|---|---|---|
+| id_internacao | INT | Chave primária. |
+| id_paciente | INT | Chave estrangeira. |
+| id_quarto | INT | Chave estrangeira. |
+| data_entrada | DATE | Data de entrada. |
+| data_saida | DATE | Data de saída. |
+| valor_diaria | DECIMAL(10,2) | Valor da diária hospitalar. |
+
+*Insira aqui a captura da tabela internacoes.*
+
+### 5. Consultas
+
+Armazena os registros dos atendimentos médicos e seus respectivos valores.
+
+| Campo | Tipo | Descrição |
+|---|---|---|
+| id_consulta | INT | Chave primária. |
+| data_consulta | DATETIME | Data e horário do atendimento. |
+| status_consulta | CHAR(20) | Situação da consulta. |
+| valor_consulta | DECIMAL(10,2) | Valor do atendimento. |
+| id_paciente | INT | Chave estrangeira. |
+| id_medico | INT | Chave estrangeira. |
+
+*Insira aqui a captura da tabela consultas.*
+
+### 6. Prescrições
+
+Registra os medicamentos e as orientações vinculadas aos atendimentos médicos.
+
+| Campo | Tipo | Descrição |
+|---|---|---|
+| id_prescricao | INT | Chave primária. |
+| id_consulta | INT | Chave estrangeira. |
+| medicamento | CHAR(100) | Nome do medicamento. |
+| dosagem | CHAR(50) | Orientação de utilização. |
+| quantidade | CHAR(30) | Quantidade prescrita. |
+
+*Insira aqui a captura da tabela prescricoes.*
 
 ---
 
 ## 🔗 Relacionamentos e cardinalidade
 
-O banco utiliza relacionamentos do tipo **1:N (um para muitos)**, permitindo conectar as entidades e manter a consistência das informações.
+A estrutura utiliza relacionamentos do tipo **1:N (um para muitos)** para estabelecer a ligação entre as entidades.
 
-| Relacionamento | Cardinalidade | Descrição |
+| Relacionamento | Cardinalidade | Funcionamento |
 |---|---|---|
-| Pacientes → Consultas | 1:N | Um paciente pode realizar várias consultas, mas cada consulta pertence a um único paciente. |
-| Médicos → Consultas | 1:N | Um médico pode realizar várias consultas, mas cada consulta possui um único médico responsável. |
-| Pacientes → Internações | 1:N | Um paciente pode possuir várias internações, mas cada internação pertence a um único paciente. |
-| Quartos → Internações | 1:N | Um quarto pode estar associado a várias internações ao longo do tempo, mas cada internação utiliza um único quarto. |
-| Consultas → Prescrições | 1:N | Uma consulta pode possuir várias prescrições, mas cada prescrição pertence a uma única consulta. |
+| Pacientes → Consultas | 1:N | Um paciente pode possuir várias consultas, mas cada consulta pertence a um único paciente. |
+| Médicos → Consultas | 1:N | Um médico pode realizar diversas consultas, mas cada consulta possui um único médico responsável. |
+| Pacientes → Internações | 1:N | Um paciente pode possuir diferentes internações, mas cada internação pertence a um único paciente. |
+| Quartos → Internações | 1:N | Um quarto pode ser utilizado em diferentes internações ao longo do tempo, mas cada internação está vinculada a um único quarto. |
+| Consultas → Prescrições | 1:N | Uma consulta pode possuir várias prescrições, mas cada prescrição está associada a uma única consulta. |
 
 ### Integridade referencial
 
-A integridade dos relacionamentos é estabelecida por meio das chaves primárias e estrangeiras.
+Para manter a consistência das informações, foram utilizados recursos de integridade relacional:
 
-- **PK (Primary Key):** identifica exclusivamente cada registro de uma tabela.
-- **FK (Foreign Key):** estabelece a ligação entre tabelas, referenciando uma chave primária.
-- **UNIQUE:** impede a duplicidade de valores em campos que exigem identificação exclusiva.
+- **PRIMARY KEY (PK):** identifica individualmente cada registro.
+- **FOREIGN KEY (FK):** estabelece conexões entre tabelas.
+- **UNIQUE:** impede a repetição de valores em campos que exigem identificação exclusiva.
 
-Esses recursos contribuem para a consistência e a confiabilidade das informações armazenadas.
+Essas restrições ajudam a evitar referências inválidas e garantem maior organização dos registros relacionados.
 
 ---
 
-## 💻 Criação e execução do banco
+## 💻 Configuração e execução do projeto
 
 ### Pré-requisitos
 
-Antes de executar o projeto, é necessário possuir:
+Para executar o banco de dados, é necessário possuir:
 
 - MySQL 8.0 ou superior.
-- MySQL Workbench ou ferramenta compatível com MySQL.
-- Arquivos SQL disponibilizados no repositório.
+- MySQL Workbench ou ferramenta compatível.
+- Arquivos SQL disponibilizados neste repositório.
 
 ### 1. Criar o banco de dados
 
-Abra o MySQL Workbench, estabeleça uma conexão com o servidor MySQL e execute:
+Inicialmente, abra o MySQL Workbench, conecte-se ao servidor e execute o seguinte comando:
 
 ```sql
 CREATE DATABASE IF NOT EXISTS hospital_db
@@ -161,25 +237,27 @@ COLLATE utf8mb4_0900_ai_ci;
 USE hospital_db;
 ```
 
-O comando cria o banco de dados `hospital_db`, caso ele ainda não exista, e define a codificação de caracteres `utf8mb4`.
+Esse procedimento cria o banco de dados, caso ainda não exista, e seleciona sua estrutura para a execução dos próximos comandos.
 
-### 2. Executar os arquivos SQL
+### 2. Executar os scripts SQL
 
-Após criar o banco, execute os scripts responsáveis pela criação das tabelas e inserção dos registros.
+Após a criação do banco, execute os arquivos responsáveis pela estruturação das tabelas e inserção dos registros.
 
 No MySQL Workbench:
 
-1. Abra sua conexão com o MySQL.
+1. Abra sua conexão com o servidor MySQL.
 2. Acesse **File → Open SQL Script**.
 3. Selecione o arquivo SQL desejado.
-4. Execute o script utilizando o botão de raio.
-5. Repita o procedimento para os demais arquivos, respeitando a ordem de criação das tabelas e suas dependências.
+4. Execute o conteúdo utilizando o botão de raio.
+5. Repita o processo para os demais arquivos, respeitando a ordem de dependência das tabelas.
 
-**Atenção:** execute primeiro as tabelas que não dependem de outras entidades. Em seguida, execute aquelas que possuem chaves estrangeiras, respeitando as dependências entre as tabelas.
+**Atenção:** os scripts devem ser executados considerando as dependências entre as entidades. Tabelas que possuem chaves estrangeiras precisam ser criadas após suas respectivas tabelas de referência.
 
-### 3. Verificar a criação do banco
+Caso os arquivos contenham comandos `DROP TABLE IF EXISTS`, sua execução poderá excluir e recriar tabelas existentes, removendo os registros anteriormente armazenados.
 
-Após executar os scripts, utilize:
+### 3. Conferir as tabelas criadas
+
+Para verificar se a estrutura foi criada corretamente, execute:
 
 ```sql
 USE hospital_db;
@@ -187,7 +265,7 @@ USE hospital_db;
 SHOW TABLES;
 ```
 
-O resultado deverá apresentar as seis tabelas:
+O resultado deverá apresentar as seguintes tabelas:
 
 - pacientes
 - medicos
@@ -196,9 +274,9 @@ O resultado deverá apresentar as seis tabelas:
 - consultas
 - prescricoes
 
-### 4. Consultar os registros
+### 4. Visualizar os registros
 
-Para verificar os dados inseridos em cada tabela:
+Para consultar os dados armazenados, utilize:
 
 ```sql
 SELECT * FROM pacientes;
@@ -213,118 +291,141 @@ SELECT * FROM prescricoes;
 
 ## 📊 Consultas SQL
 
-Foram desenvolvidas dez consultas SQL com o objetivo de demonstrar a aplicação prática da linguagem na obtenção de informações hospitalares.
+Foram desenvolvidas **dez consultas SQL** para demonstrar a aplicação dos comandos e funções da linguagem em situações relacionadas à administração hospitalar.
 
-As consultas foram elaboradas a partir de situações-problema que representam necessidades dos setores financeiro, administrativo, clínico e farmacêutico.
+Cada consulta foi elaborada a partir de uma necessidade específica, envolvendo análises financeiras, acompanhamento de atendimentos, controle de internações e informações sobre prescrições.
 
 ### 1. Faturamento Total de Consultas por Convênio
 
-**Contextualização:** O setor financeiro necessita identificar o valor total arrecadado em consultas para os convênios que possuem "Saúde" no nome, permitindo acompanhar o faturamento por parceiro.
+**Situação-problema:** O departamento financeiro precisa acompanhar o faturamento gerado pelos atendimentos vinculados aos convênios que possuem a palavra "Saúde" em sua identificação.
 
-**Objetivo:** Agrupar os valores das consultas por convênio e calcular o faturamento total.
+**Objetivo:** Somar os valores das consultas e apresentar o faturamento total correspondente a cada convênio.
 
-<img width="335" height="170" alt="Resultado da consulta de faturamento por convênio" src="https://github.com/user-attachments/assets/0a4b33ce-f8ef-431a-b001-ea5ba300113c" />
+<img width="671" height="341" alt="Captura de tela 2026-11-19 103811" src="https://github.com/user-attachments/assets/0d13c285-0143-433f-b55f-c5ad4720492a" />
+
+<img width="222" height="49" alt="image" src="https://github.com/user-attachments/assets/0485791a-3104-42ce-87fd-927b46e04e2f" />
 
 ### 2. Média do Valor de Consulta por Especialidade Médica
 
-**Contextualização:** A coordenação clínica deseja verificar a média dos valores das consultas nas especialidades relacionadas à Cardiologia.
+**Situação-problema:** A coordenação clínica necessita analisar os valores médios dos atendimentos realizados por profissionais ligados à especialidade de Cardiologia.
 
-**Objetivo:** Calcular a média dos valores das consultas, filtrando os médicos pela especialidade.
+**Objetivo:** Calcular a média dos valores das consultas, considerando a especialidade médica correspondente.
 
-<img width="759" height="283" alt="Captura de tela 2026-11-19 103831" src="https://github.com/user-attachments/assets/b4878368-a906-44d9-8336-74087d1eb69f" />
+<img width="759" height="283" alt="Captura de tela 2026-11-19 103831" src="https://github.com/user-attachments/assets/80f3d56e-0f0f-4f3a-ad4f-3840cb428d10" />
+
+<img width="222" height="58" alt="image" src="https://github.com/user-attachments/assets/c8cef7ad-b6ee-430f-86a1-30e40018b414" />
 
 ### 3. Valor Médio das Diárias por Tipo de Quarto
 
-**Contextualização:** A gerência de infraestrutura precisa analisar o valor médio das diárias de internação em quartos classificados como Apartamento ou UTI.
+**Situação-problema:** A administração hospitalar deseja comparar os valores das diárias cobradas em diferentes categorias de acomodação, especialmente Apartamento e UTI.
 
-**Objetivo:** Comparar os valores médios das diárias conforme a categoria dos quartos.
+**Objetivo:** Calcular a média dos valores das diárias e agrupar os resultados conforme o tipo de quarto.
 
-<img width="713" height="307" alt="Captura de tela 2026-11-19 103852" src="https://github.com/user-attachments/assets/8c0b62d1-bfd3-4ec3-87a7-1192a7a7d5ca" />
+<img width="713" height="307" alt="Captura de tela 2026-11-19 103852" src="https://github.com/user-attachments/assets/590a9cee-7d32-4d8d-b229-79ec382a82a4" />
+
+<img width="222" height="57" alt="image" src="https://github.com/user-attachments/assets/018d4153-d140-491e-a320-d6fd010da160" />
 
 ### 4. Faturamento de Consultas por Médico
 
-**Contextualização:** A diretoria de atendimento deseja identificar o valor total das consultas de cada médico, considerando somente os atendimentos com status Realizada ou Finalizada.
+**Situação-problema:** A direção hospitalar precisa identificar o faturamento gerado pelos profissionais, considerando somente os atendimentos com status "Realizada" ou "Finalizada".
 
-**Objetivo:** Calcular o faturamento individual dos médicos e organizar os resultados em ordem decrescente.
+**Objetivo:** Somar os valores das consultas por médico e organizar os resultados do maior para o menor faturamento.
 
-<img width="680" height="362" alt="Captura de tela 2026-11-19 103916" src="https://github.com/user-attachments/assets/86787f79-de8a-4ce6-9f2d-f04ecd1c8e11" />
+<img width="680" height="362" alt="Captura de tela 2026-11-19 103916" src="https://github.com/user-attachments/assets/51521341-93b7-436a-b82e-30f1f2ed85c2" />
+
+<img width="247" height="128" alt="image" src="https://github.com/user-attachments/assets/fc933c64-1c86-4103-8c07-5df8ac2eef1b" />
 
 ### 5. Soma de Diárias por Paciente com Sobrenome Silva
 
-**Contextualização:** O setor de cobrança precisa identificar o valor acumulado das diárias de internação dos pacientes que possuem o sobrenome Silva.
+**Situação-problema:** O setor financeiro deseja consultar os valores acumulados das diárias de internação dos pacientes que possuem o sobrenome "Silva".
 
-**Objetivo:** Agrupar os valores das diárias por paciente e apresentar o total acumulado.
+**Objetivo:** Agrupar os valores das internações por paciente e calcular o total correspondente às diárias.
 
-<img width="683" height="342" alt="Captura de tela 2026-11-19 103939" src="https://github.com/user-attachments/assets/c7f8b2dc-577e-4489-a6f7-849bd4311eaa" />
+<img width="683" height="342" alt="Captura de tela 2026-11-19 103939" src="https://github.com/user-attachments/assets/f16f935a-a8ea-4a14-923c-f85974d8894c" />
+
+<img width="223" height="54" alt="image" src="https://github.com/user-attachments/assets/d7e315c4-0023-40ca-9eaf-210bd4838f02" />
 
 ### 6. Contagem de Prescrições por Status da Consulta
 
-**Contextualização:** A farmácia hospitalar necessita identificar a quantidade de prescrições de medicamentos, agrupada pelo status da consulta, considerando medicamentos que contenham Dipirona ou Paracetamol no nome.
+**Situação-problema:** O setor farmacêutico precisa levantar a quantidade de prescrições relacionadas aos medicamentos Dipirona e Paracetamol, considerando a situação das consultas correspondentes.
 
-**Objetivo:** Contabilizar as prescrições correspondentes aos medicamentos selecionados e agrupá-las pelo status dos atendimentos.
+**Objetivo:** Contabilizar as prescrições que correspondem aos medicamentos selecionados e agrupar os resultados pelo status dos atendimentos.
 
-<img width="697" height="376" alt="Captura de tela 2026-11-19 104003" src="https://github.com/user-attachments/assets/4358f292-808b-4b3b-bbf8-77e942f1aa15" />
+<img width="697" height="376" alt="Captura de tela 2026-11-19 104003" src="https://github.com/user-attachments/assets/f0fe85ae-04df-4a5b-af88-948235f2ed60" />
+
+<img width="221" height="56" alt="image" src="https://github.com/user-attachments/assets/c895c963-1883-445f-b512-3699da181c7c" />
 
 ### 7. Média de Valor de Consultas por Convênio e Especialidade
 
-**Contextualização:** A auditoria hospitalar deseja analisar o valor médio das consultas vinculadas aos convênios que possuem "Unimed" no nome, considerando também a especialidade médica responsável pelo atendimento.
+**Situação-problema:** A auditoria hospitalar deseja avaliar os valores médios dos atendimentos associados aos convênios que possuem "Unimed" no nome, considerando as diferentes especialidades médicas.
 
-**Objetivo:** Relacionar pacientes, consultas e médicos para calcular as médias por convênio e especialidade.
+**Objetivo:** Calcular a média dos valores das consultas, agrupando os resultados por convênio e especialidade.
 
-<img width="697" height="376" alt="Captura de tela 2026-11-19 104003" src="https://github.com/user-attachments/assets/e0d524fb-c4c6-4b1b-8b69-a75f625648f5" />
+<img width="777" height="405" alt="Captura de tela 2026-11-19 104021" src="https://github.com/user-attachments/assets/f82e9301-ad77-40ff-97b6-b57ae0b468a1" />
+
+<img width="280" height="85" alt="image" src="https://github.com/user-attachments/assets/819d671d-b589-4624-b72a-2b0bd1933390" />
 
 ### 8. Média de Diária de Internação por Convênio em Quartos de UTI
 
-**Contextualização:** A regulação hospitalar precisa calcular o valor médio das diárias de internação por convênio, considerando exclusivamente os pacientes internados em quartos classificados como UTI.
+**Situação-problema:** O setor de regulação necessita analisar os custos médios das internações realizadas em quartos de UTI, considerando os convênios dos pacientes.
 
-**Objetivo:** Relacionar pacientes, internações e quartos para calcular a média das diárias por convênio.
+**Objetivo:** Calcular a média dos valores das diárias, agrupando os registros por convênio e considerando apenas quartos classificados como UTI.
 
-<img width="808" height="375" alt="Captura de tela 2026-11-19 104038" src="https://github.com/user-attachments/assets/ea17f973-5cc4-45eb-b674-9c95d20d9821" />
+<img width="808" height="375" alt="Captura de tela 2026-11-19 104038" src="https://github.com/user-attachments/assets/df09ee23-9024-4266-af06-6dc09dd02d55" />
+
+<img width="262" height="68" alt="image" src="https://github.com/user-attachments/assets/71977fcf-4232-40c4-ba77-8f0c045e5c32" />
 
 ### 9. Medicamentos Prescritos por Médico em Consultas Realizadas
 
-**Contextualização:** A comissão de farmácia e terapêutica deseja identificar a quantidade de itens prescritos por médico, considerando somente consultas com status Realizada.
+**Situação-problema:** A comissão farmacêutica precisa identificar a quantidade de itens prescritos pelos médicos durante os atendimentos que apresentam o status "Realizada".
 
-**Objetivo:** Contabilizar as prescrições associadas a cada médico, considerando apenas os atendimentos realizados.
+**Objetivo:** Contabilizar as prescrições vinculadas a cada profissional, considerando somente as consultas realizadas.
 
-<img width="835" height="350" alt="Captura de tela 2026-11-19 104056" src="https://github.com/user-attachments/assets/1b0748ca-f025-48b4-b515-42cfdf76727d" />
+<img width="808" height="375" alt="Captura de tela 2026-11-19 104038" src="https://github.com/user-attachments/assets/afa54d5f-60bf-43b6-9d20-6ac7ac5996b7" />
+
+<img width="275" height="114" alt="image" src="https://github.com/user-attachments/assets/d6a34789-4f08-430b-aad2-7552afb4a97c" />
 
 ### 10. Valor Total e Média de Consultas por Paciente
 
-**Contextualização:** O setor de atendimento deseja obter um levantamento financeiro contendo a soma e a média dos valores das consultas dos pacientes cujos nomes começam com a letra M.
+**Situação-problema:** O setor de atendimento necessita de um levantamento financeiro dos pacientes cujos nomes começam com a letra "M", permitindo observar os valores acumulados em consultas.
 
-**Objetivo:** Calcular o valor total e a média dos atendimentos por paciente, organizando os resultados pelo maior valor acumulado.
+**Objetivo:** Calcular a soma e a média dos valores dos atendimentos por paciente, organizando os resultados pelo maior valor total.
 
-<img width="793" height="371" alt="Captura de tela 2026-11-19 104115" src="https://github.com/user-attachments/assets/0dea5fd2-482a-468f-adad-cc878c8e7573" />
+<img width="793" height="371" alt="Captura de tela 2026-11-19 104115" src="https://github.com/user-attachments/assets/2c23fa13-76c0-4ac3-a375-f3977c940855" />
+
+<img width="302" height="53" alt="image" src="https://github.com/user-attachments/assets/332f9466-f1cf-422c-b481-50ba9e776c05" />
 
 ---
 
-## 🧠 Conceitos e recursos aplicados
+## 🧠 Recursos e conceitos aplicados
 
-Durante o desenvolvimento do projeto, foram utilizados conceitos fundamentais de bancos de dados relacionais e recursos da linguagem SQL.
+Durante a construção do projeto, foram utilizados diferentes comandos e funções do SQL para estruturar, relacionar e consultar as informações armazenadas.
 
 | Recurso | Aplicação |
 |---|---|
 | CREATE DATABASE | Criação do banco de dados. |
-| CREATE TABLE | Estruturação das tabelas. |
-| PRIMARY KEY | Identificação exclusiva dos registros. |
+| CREATE TABLE | Definição da estrutura das tabelas. |
+| PRIMARY KEY | Identificação única dos registros. |
 | FOREIGN KEY | Estabelecimento dos relacionamentos. |
-| INNER JOIN | Combinação de informações entre tabelas. |
-| WHERE | Filtragem dos registros. |
-| LIKE | Pesquisa por padrões de texto. |
-| GROUP BY | Agrupamento dos resultados. |
-| ORDER BY | Ordenação das informações. |
-| BETWEEN | Filtragem por intervalos. |
-| SUM() | Cálculo de valores acumulados. |
+| UNIQUE | Restrição contra valores duplicados. |
+| INNER JOIN | Associação de informações entre tabelas. |
+| WHERE | Aplicação de condições de filtragem. |
+| LIKE | Pesquisa de padrões em campos textuais. |
+| GROUP BY | Agrupamento dos registros. |
+| ORDER BY | Ordenação dos resultados. |
+| BETWEEN | Seleção de valores dentro de intervalos. |
+| SUM() | Soma de valores numéricos. |
 | AVG() | Cálculo de médias. |
 | COUNT() | Contagem de registros. |
-| ROUND() | Arredondamento de valores numéricos. |
+| ROUND() | Arredondamento de resultados numéricos. |
 
-### Aprendizados
+### Aprendizados obtidos
 
-O desenvolvimento possibilitou aplicar conhecimentos relacionados à modelagem de dados, estruturação de tabelas, definição de relacionamentos, integridade referencial e elaboração de consultas SQL.
+O desenvolvimento do sistema proporcionou a aplicação prática dos fundamentos de bancos de dados relacionais, desde a elaboração da modelagem até a criação e execução de consultas SQL.
 
-Além disso, permitiu compreender como um banco de dados relacional pode contribuir para a organização de informações e a geração de relatórios em um contexto hospitalar.
+Também permitiu compreender a importância da organização das entidades, da definição de relacionamentos e da utilização de restrições para manter a integridade das informações.
+
+As consultas desenvolvidas demonstram como os dados armazenados podem ser transformados em informações úteis para diferentes setores de uma instituição hospitalar.
 
 ---
 
@@ -332,8 +433,8 @@ Além disso, permitiu compreender como um banco de dados relacional pode contrib
 
 **Stacy Sosa Moreira**
 
-Projeto desenvolvido como atividade acadêmica de Banco de Dados Relacional, utilizando MySQL para criação, modelagem, estruturação e consultas de um sistema de gerenciamento hospitalar.
+Projeto desenvolvido como atividade acadêmica de Banco de Dados Relacional, com o propósito de aplicar conceitos de modelagem, estruturação, relacionamentos e consultas utilizando MySQL.
 
 ---
 
-<sub>Projeto desenvolvido para fins educacionais. Os dados utilizados são fictícios e destinados exclusivamente a testes, demonstrações e aprendizado.</sub>
+<sub>Projeto desenvolvido para fins educacionais. Todos os dados utilizados são fictícios e destinados exclusivamente a testes, demonstrações e aprendizado.</sub>
