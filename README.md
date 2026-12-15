@@ -297,7 +297,7 @@ Cada consulta foi elaborada a partir de uma necessidade específica, envolvendo 
 
 ### 1. Faturamento Total de Consultas por Convênio
 
-**Situação-problema:** O departamento financeiro precisa acompanhar o faturamento gerado pelos atendimentos vinculados aos convênios que possuem a palavra "Saúde" em sua identificação.
+**Contextualização e Situação-Problema:** O setor financeiro necessita de um levantamento simples do valor total arrecadado em consultas para os convênios que possuem "Saúde" no nome, visando acompanhar o faturamento por parceiro.
 
 **Objetivo:** Somar os valores das consultas e apresentar o faturamento total correspondente a cada convênio.
 
@@ -307,7 +307,7 @@ Cada consulta foi elaborada a partir de uma necessidade específica, envolvendo 
 
 ### 2. Média do Valor de Consulta por Especialidade Médica
 
-**Situação-problema:** A coordenação clínica necessita analisar os valores médios dos atendimentos realizados por profissionais ligados à especialidade de Cardiologia.
+**Contextualização e Situação-Problema:** A coordenação clínica deseja verificar a média do valor das consultas realizadas apenas nas especialidades ligadas à Cardiologia.
 
 **Objetivo:** Calcular a média dos valores das consultas, considerando a especialidade médica correspondente.
 
@@ -317,8 +317,7 @@ Cada consulta foi elaborada a partir de uma necessidade específica, envolvendo 
 
 ### 3. Valor Médio das Diárias por Tipo de Quarto
 
-**Situação-problema:** A administração hospitalar deseja comparar os valores das diárias cobradas em diferentes categorias de acomodação, especialmente Apartamento e UTI.
-
+**Contextualização e Situação-Problema:** A gerência de infraestrutura hospitalar precisa analisar o valor médio da diária praticado nas internações em acomodações do tipo "Apartamento" ou "UTI".
 **Objetivo:** Calcular a média dos valores das diárias e agrupar os resultados conforme o tipo de quarto.
 
 <img width="713" height="307" alt="Captura de tela 2026-11-19 103852" src="https://github.com/user-attachments/assets/590a9cee-7d32-4d8d-b229-79ec382a82a4" />
@@ -327,7 +326,7 @@ Cada consulta foi elaborada a partir de uma necessidade específica, envolvendo 
 
 ### 4. Faturamento de Consultas por Médico
 
-**Situação-problema:** A direção hospitalar precisa identificar o faturamento gerado pelos profissionais, considerando somente os atendimentos com status "Realizada" ou "Finalizada".
+**Contextualização e Situação-Problema:** A diretoria de atendimento quer um relatório que liste o nome dos médicos e a soma total dos valores de suas consultas, filtrando apenas consultas com status de "Realizada" ou "Finalizada".
 
 **Objetivo:** Somar os valores das consultas por médico e organizar os resultados do maior para o menor faturamento.
 
@@ -337,7 +336,7 @@ Cada consulta foi elaborada a partir de uma necessidade específica, envolvendo 
 
 ### 5. Soma de Diárias por Paciente com Sobrenome Silva
 
-**Situação-problema:** O setor financeiro deseja consultar os valores acumulados das diárias de internação dos pacientes que possuem o sobrenome "Silva".
+**Contextualização e Situação-Problema:** O setor de cobrança precisa identificar a soma acumulada do valor das diárias de internação para todos os pacientes que tenham o sobrenome "Silva".
 
 **Objetivo:** Agrupar os valores das internações por paciente e calcular o total correspondente às diárias.
 
@@ -347,7 +346,7 @@ Cada consulta foi elaborada a partir de uma necessidade específica, envolvendo 
 
 ### 6. Contagem de Prescrições por Status da Consulta
 
-**Situação-problema:** O setor farmacêutico precisa levantar a quantidade de prescrições relacionadas aos medicamentos Dipirona e Paracetamol, considerando a situação das consultas correspondentes.
+**Contextualização e Situação-Problema:** A farmácia hospitalar solicita a quantidade total de medicamentos prescritos agrupada pelo status da consulta correspondente, considerando apenas prescrições onde o medicamento contenha "Dipirona" ou "Paracetamol".
 
 **Objetivo:** Contabilizar as prescrições que correspondem aos medicamentos selecionados e agrupar os resultados pelo status dos atendimentos.
 
@@ -357,7 +356,7 @@ Cada consulta foi elaborada a partir de uma necessidade específica, envolvendo 
 
 ### 7. Média de Valor de Consultas por Convênio e Especialidade
 
-**Situação-problema:** A auditoria hospitalar deseja avaliar os valores médios dos atendimentos associados aos convênios que possuem "Unimed" no nome, considerando as diferentes especialidades médicas.
+**Contextualização e Situação-Problema:** Em negociação contratual, a auditoria do hospital quer saber o valor médio pago por consulta cruzando os convênios que contêm "Unimed" com a especialidade do médico.
 
 **Objetivo:** Calcular a média dos valores das consultas, agrupando os resultados por convênio e especialidade.
 
@@ -367,7 +366,7 @@ Cada consulta foi elaborada a partir de uma necessidade específica, envolvendo 
 
 ### 8. Média de Diária de Internação por Convênio em Quartos de UTI
 
-**Situação-problema:** O setor de regulação necessita analisar os custos médios das internações realizadas em quartos de UTI, considerando os convênios dos pacientes.
+**Contextualização e Situação-Problema:** A regulação hospitalar precisa calcular o valor médio gasto em diárias de internação agrupado por convênio, considerando unicamente os quartos classificados como "UTI".
 
 **Objetivo:** Calcular a média dos valores das diárias, agrupando os registros por convênio e considerando apenas quartos classificados como UTI.
 
@@ -377,7 +376,7 @@ Cada consulta foi elaborada a partir de uma necessidade específica, envolvendo 
 
 ### 9. Medicamentos Prescritos por Médico em Consultas Realizadas
 
-**Situação-problema:** A comissão farmacêutica precisa identificar a quantidade de itens prescritos pelos médicos durante os atendimentos que apresentam o status "Realizada".
+**Contextualização e Situação-Problema:** A comissão de farmácia e terapêutica deseja saber a quantidade total de itens prescritos por médico nas consultas que foram marcadas como "Realizada".
 
 **Objetivo:** Contabilizar as prescrições vinculadas a cada profissional, considerando somente as consultas realizadas.
 
@@ -387,7 +386,7 @@ Cada consulta foi elaborada a partir de uma necessidade específica, envolvendo 
 
 ### 10. Valor Total e Média de Consultas por Paciente
 
-**Situação-problema:** O setor de atendimento necessita de um levantamento financeiro dos pacientes cujos nomes começam com a letra "M", permitindo observar os valores acumulados em consultas.
+**Contextualização e Situação-Problema:** O atendimento ao cliente precisa de um extrato financeiro simples mostrando a soma e a média dos valores gastos em consultas por pacientes cujo nome começa com a letra "M".
 
 **Objetivo:** Calcular a soma e a média dos valores dos atendimentos por paciente, organizando os resultados pelo maior valor total.
 
