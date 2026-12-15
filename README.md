@@ -90,14 +90,6 @@ O banco de dados possui o nome `hospital_db` e está estruturado em seis tabelas
 | `consultas` | Armazenar os atendimentos realizados pelos médicos. |
 | `prescricoes` | Registrar os medicamentos e as orientações prescritas. |
 
-### Diagrama Entidade-Relacionamento (DER)
-
-O DER representa as entidades envolvidas no sistema e permite visualizar como as informações se relacionam dentro do contexto hospitalar.
-
-**Diagrama conceitual:**
-
-<!-- Inserir aqui a imagem do DER, caso disponível. -->
-
 ### Modelo lógico do banco de dados
 
 O modelo lógico apresenta a estrutura das tabelas, seus respectivos atributos, tipos de dados, chaves primárias (PK) e chaves estrangeiras (FK).
@@ -239,15 +231,7 @@ As consultas foram elaboradas a partir de situações-problema que representam n
 
 **Objetivo:** Calcular a média dos valores das consultas, filtrando os médicos pela especialidade.
 
-```sql
-SELECT medicos.especialidade,
-       ROUND(AVG(consultas.valor_consulta), 2) AS media_valor_consulta
-FROM consultas
-INNER JOIN medicos
-ON consultas.id_medico = medicos.id_medico
-WHERE medicos.especialidade LIKE '%Cardiologia%'
-GROUP BY medicos.especialidade;
-```
+<img width="759" height="283" alt="Captura de tela 2026-11-19 103831" src="https://github.com/user-attachments/assets/b4878368-a906-44d9-8336-74087d1eb69f" />
 
 ### 3. Valor Médio das Diárias por Tipo de Quarto
 
@@ -255,15 +239,7 @@ GROUP BY medicos.especialidade;
 
 **Objetivo:** Comparar os valores médios das diárias conforme a categoria dos quartos.
 
-```sql
-SELECT quartos.tipo_quarto,
-       ROUND(AVG(internacoes.valor_diaria), 2) AS media_diaria
-FROM quartos
-INNER JOIN internacoes
-ON quartos.id_quarto = internacoes.id_quarto
-WHERE quartos.tipo_quarto IN ('Apartamento', 'UTI')
-GROUP BY quartos.tipo_quarto;
-```
+<img width="713" height="307" alt="Captura de tela 2026-11-19 103852" src="https://github.com/user-attachments/assets/8c0b62d1-bfd3-4ec3-87a7-1192a7a7d5ca" />
 
 ### 4. Faturamento de Consultas por Médico
 
@@ -271,16 +247,7 @@ GROUP BY quartos.tipo_quarto;
 
 **Objetivo:** Calcular o faturamento individual dos médicos e organizar os resultados em ordem decrescente.
 
-```sql
-SELECT medicos.nome_medico,
-       SUM(consultas.valor_consulta) AS total_consultas
-FROM medicos
-INNER JOIN consultas
-ON medicos.id_medico = consultas.id_medico
-WHERE consultas.status_consulta IN ('Realizada', 'Finalizada')
-GROUP BY medicos.nome_medico
-ORDER BY total_consultas DESC;
-```
+<img width="680" height="362" alt="Captura de tela 2026-11-19 103916" src="https://github.com/user-attachments/assets/86787f79-de8a-4ce6-9f2d-f04ecd1c8e11" />
 
 ### 5. Soma de Diárias por Paciente com Sobrenome Silva
 
@@ -288,16 +255,7 @@ ORDER BY total_consultas DESC;
 
 **Objetivo:** Agrupar os valores das diárias por paciente e apresentar o total acumulado.
 
-```sql
-SELECT pacientes.nome_paciente,
-       SUM(internacoes.valor_diaria) AS total_diarias
-FROM pacientes
-INNER JOIN internacoes
-ON pacientes.id_paciente = internacoes.id_paciente
-WHERE pacientes.nome_paciente LIKE '% Silva'
-GROUP BY pacientes.nome_paciente
-ORDER BY total_diarias DESC;
-```
+<img width="683" height="342" alt="Captura de tela 2026-11-19 103939" src="https://github.com/user-attachments/assets/c7f8b2dc-577e-4489-a6f7-849bd4311eaa" />
 
 ### 6. Contagem de Prescrições por Status da Consulta
 
@@ -305,16 +263,7 @@ ORDER BY total_diarias DESC;
 
 **Objetivo:** Contabilizar as prescrições correspondentes aos medicamentos selecionados e agrupá-las pelo status dos atendimentos.
 
-```sql
-SELECT consultas.status_consulta,
-       COUNT(prescricoes.id_prescricao) AS total_prescricoes
-FROM consultas
-INNER JOIN prescricoes
-ON consultas.id_consulta = prescricoes.id_consulta
-WHERE prescricoes.medicamento LIKE '%Dipirona%'
-   OR prescricoes.medicamento LIKE '%Paracetamol%'
-GROUP BY consultas.status_consulta;
-```
+<img width="697" height="376" alt="Captura de tela 2026-11-19 104003" src="https://github.com/user-attachments/assets/4358f292-808b-4b3b-bbf8-77e942f1aa15" />
 
 ### 7. Média de Valor de Consultas por Convênio e Especialidade
 
@@ -322,19 +271,7 @@ GROUP BY consultas.status_consulta;
 
 **Objetivo:** Relacionar pacientes, consultas e médicos para calcular as médias por convênio e especialidade.
 
-```sql
-SELECT pacientes.convenio,
-       medicos.especialidade,
-       ROUND(AVG(consultas.valor_consulta), 2) AS media_consulta
-FROM consultas
-INNER JOIN pacientes
-ON consultas.id_paciente = pacientes.id_paciente
-INNER JOIN medicos
-ON consultas.id_medico = medicos.id_medico
-WHERE pacientes.convenio LIKE '%Unimed%'
-GROUP BY pacientes.convenio, medicos.especialidade
-ORDER BY pacientes.convenio;
-```
+<img width="697" height="376" alt="Captura de tela 2026-11-19 104003" src="https://github.com/user-attachments/assets/e0d524fb-c4c6-4b1b-8b69-a75f625648f5" />
 
 ### 8. Média de Diária de Internação por Convênio em Quartos de UTI
 
@@ -342,18 +279,7 @@ ORDER BY pacientes.convenio;
 
 **Objetivo:** Relacionar pacientes, internações e quartos para calcular a média das diárias por convênio.
 
-```sql
-SELECT pacientes.convenio,
-       ROUND(AVG(internacoes.valor_diaria), 2) AS media_diaria
-FROM pacientes
-INNER JOIN internacoes
-ON pacientes.id_paciente = internacoes.id_paciente
-INNER JOIN quartos
-ON internacoes.id_quarto = quartos.id_quarto
-WHERE quartos.tipo_quarto = 'UTI'
-GROUP BY pacientes.convenio
-ORDER BY media_diaria DESC;
-```
+<img width="808" height="375" alt="Captura de tela 2026-11-19 104038" src="https://github.com/user-attachments/assets/ea17f973-5cc4-45eb-b674-9c95d20d9821" />
 
 ### 9. Medicamentos Prescritos por Médico em Consultas Realizadas
 
@@ -361,18 +287,7 @@ ORDER BY media_diaria DESC;
 
 **Objetivo:** Contabilizar as prescrições associadas a cada médico, considerando apenas os atendimentos realizados.
 
-```sql
-SELECT medicos.nome_medico,
-       COUNT(prescricoes.id_prescricao) AS total_prescricoes
-FROM medicos
-INNER JOIN consultas
-ON medicos.id_medico = consultas.id_medico
-INNER JOIN prescricoes
-ON consultas.id_consulta = prescricoes.id_consulta
-WHERE consultas.status_consulta = 'Realizada'
-GROUP BY medicos.nome_medico
-ORDER BY total_prescricoes DESC;
-```
+<img width="835" height="350" alt="Captura de tela 2026-11-19 104056" src="https://github.com/user-attachments/assets/1b0748ca-f025-48b4-b515-42cfdf76727d" />
 
 ### 10. Valor Total e Média de Consultas por Paciente
 
@@ -380,17 +295,7 @@ ORDER BY total_prescricoes DESC;
 
 **Objetivo:** Calcular o valor total e a média dos atendimentos por paciente, organizando os resultados pelo maior valor acumulado.
 
-```sql
-SELECT pacientes.nome_paciente,
-       SUM(consultas.valor_consulta) AS valor_total,
-       ROUND(AVG(consultas.valor_consulta), 2) AS valor_medio
-FROM pacientes
-INNER JOIN consultas
-ON pacientes.id_paciente = consultas.id_paciente
-WHERE pacientes.nome_paciente LIKE 'M%'
-GROUP BY pacientes.nome_paciente
-ORDER BY valor_total DESC;
-```
+<img width="793" height="371" alt="Captura de tela 2026-11-19 104115" src="https://github.com/user-attachments/assets/0dea5fd2-482a-468f-adad-cc878c8e7573" />
 
 ---
 
