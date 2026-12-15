@@ -116,7 +116,6 @@ Responsável pelo armazenamento dos dados cadastrais dos pacientes.
 | telefone_paciente | CHAR(15) | Telefone para contato. |
 | convenio | CHAR(50) | Convênio médico. |
 
-*Insira aqui a captura da tabela pacientes.*
 
 ### 2. Médicos
 
@@ -129,8 +128,6 @@ Armazena as informações dos profissionais responsáveis pelos atendimentos hos
 | crm | CHAR(12) | Registro profissional único. |
 | especialidade | CHAR(50) | Área de atuação médica. |
 
-*Insira aqui a captura da tabela medicos.*
-
 ### 3. Quartos
 
 Registra as informações referentes às acomodações hospitalares.
@@ -142,8 +139,6 @@ Registra as informações referentes às acomodações hospitalares.
 | andar | CHAR(3) | Andar em que está localizado. |
 | tipo_quarto | CHAR(30) | Categoria da acomodação. |
 | status_quarto | CHAR(20) | Situação atual do quarto. |
-
-*Insira aqui a captura da tabela quartos.*
 
 ### 4. Internações
 
@@ -158,8 +153,6 @@ Responsável pelo registro das internações e pela associação entre pacientes
 | data_saida | DATE | Data de saída. |
 | valor_diaria | DECIMAL(10,2) | Valor da diária hospitalar. |
 
-*Insira aqui a captura da tabela internacoes.*
-
 ### 5. Consultas
 
 Armazena os registros dos atendimentos médicos e seus respectivos valores.
@@ -173,8 +166,6 @@ Armazena os registros dos atendimentos médicos e seus respectivos valores.
 | id_paciente | INT | Chave estrangeira. |
 | id_medico | INT | Chave estrangeira. |
 
-*Insira aqui a captura da tabela consultas.*
-
 ### 6. Prescrições
 
 Registra os medicamentos e as orientações vinculadas aos atendimentos médicos.
@@ -186,8 +177,6 @@ Registra os medicamentos e as orientações vinculadas aos atendimentos médicos
 | medicamento | CHAR(100) | Nome do medicamento. |
 | dosagem | CHAR(50) | Orientação de utilização. |
 | quantidade | CHAR(30) | Quantidade prescrita. |
-
-*Insira aqui a captura da tabela prescricoes.*
 
 ---
 
